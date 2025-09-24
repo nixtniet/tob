@@ -1,12 +1,12 @@
-N I X B O T
-===========
+T O B
+=====
 
 
 **NAME**
 
 
 |
-| ``nixbot`` - NIXBOT
+| ``tob`` - TOB
 |
 
 
@@ -14,31 +14,31 @@ N I X B O T
 
 
 |
-| ``nixbot <cmd> [key=val] [key==val]``
-| ``nixbot -cvaw [init=mod1,mod2]``
-| ``nixbot -d`` 
-| ``nixbot -s``
+| ``tob <cmd> [key=val] [key==val]``
+| ``tob -cvaw [init=mod1,mod2]``
+| ``tob -d`` 
+| ``tob -s``
 |
 
 **DESCRIPTION**
 
 
-``NIXT`` has all you need to program a unix cli program, such as disk
+``TOB`` has all you need to program a unix cli program, such as disk
 perisistence for configuration files, event handler to handle the
 client/server connection, deferred exception handling to not crash
 on an error, etc.
 
-``NIXT`` contains python3 code to program objects in a functional way.
+``TOB`` contains python3 code to program objects in a functional way.
 it provides an "clean namespace" Object class that only has dunder
 methods, so the namespace is not cluttered with method names. This
 makes storing and reading to/from json possible.
 
-``NIXBOT`` is a python3 IRC bot, it can connect to IRC, fetch and
+``TOB`` is a python3 IRC bot, it can connect to IRC, fetch and
 display RSS feeds, take todo notes, keep a shopping list and log
 text. You can run it under systemd for 24/7 presence in a IRC channel.
 
 
-``NIXBOT`` is Public Domain.
+``TOB`` is Public Domain.
 
 
 **INSTALL**
@@ -47,33 +47,33 @@ text. You can run it under systemd for 24/7 presence in a IRC channel.
 installation is done with pipx
 
 |
-| ``$ pipx install nixbot``
+| ``$ pipx install tob``
 | ``$ pipx ensurepath``
 |
 | <new terminal>
 |
-| ``$ nixbot srv > nixbot.service``
-| ``$ sudo mv nixbot.service /etc/systemd/system/``
-| ``$ sudo systemctl enable nixbot --now``
+| ``$ tob srv > tob.service``
+| ``$ sudo mv tob.service /etc/systemd/system/``
+| ``$ sudo systemctl enable tob --now``
 |
-| joins ``#nixbot`` on localhost
+| joins ``#tob`` on localhost
 |
 
 
 **USAGE**
 
 
-use ``nixbot`` to control the program, default it does nothing
+use ``tob`` to control the program, default it does nothing
 
 |
-| ``$ nixbot``
+| ``$ tob``
 | ``$``
 |
 
 see list of commands
 
 |
-| ``$ nixbot cmd``
+| ``$ tob cmd``
 | ``cfg,cmd,dne,dpl,err,exp,imp,log,mod,mre,nme,``
 | ``pwd,rem,req,res,rss,srv,syn,tdo,thr,upt``
 |
@@ -81,19 +81,19 @@ see list of commands
 start console
 
 |
-| ``$ nixbot -c``
+| ``$ tob -c``
 |
 
 start console and run irc and rss clients
 
 |
-| ``$ nixbot -c init=irc,rss``
+| ``$ tob -c init=irc,rss``
 |
 
 list available modules
 
 |
-| ``$ nixbot mod``
+| ``$ tob mod``
 | ``err,flt,fnd,irc,llm,log,mbx,mdl,mod,req,rss,``
 | ``rst,slg,tdo,thr,tmr,udp,upt``
 |
@@ -101,14 +101,14 @@ list available modules
 start daemon
 
 |
-| ``$ nixbot -d``
+| ``$ tob -d``
 | ``$``
 |
 
 start service
 
 |
-| ``$ nixbot -s``
+| ``$ tob -s``
 | ``<runs until ctrl-c>``
 |
 
@@ -144,39 +144,39 @@ here is a list of available commands
 irc
 
 |
-| ``$ nixbot cfg server=<server>``
-| ``$ nixbot cfg channel=<channel>``
-| ``$ nixbot cfg nick=<nick>``
+| ``$ tob cfg server=<server>``
+| ``$ tob cfg channel=<channel>``
+| ``$ tob cfg nick=<nick>``
 |
 
 sasl
 
 |
-| ``$ nixbot pwd <nsnick> <nspass>``
-| ``$ nixbot cfg password=<frompwd>``
+| ``$ tob pwd <nsnick> <nspass>``
+| ``$ tob cfg password=<frompwd>``
 |
 
 rss
 
 |
-| ``$ nixbot rss <url>``
-| ``$ nixbot dpl <url> <item1,item2>``
-| ``$ nixbot rem <url>``
-| ``$ nixbot nme <url> <name>``
+| ``$ tob rss <url>``
+| ``$ tob dpl <url> <item1,item2>``
+| ``$ tob rem <url>``
+| ``$ tob nme <url> <name>``
 |
 
 opml
 
 |
-| ``$ nixbot exp``
-| ``$ nixbot imp <filename>``
+| ``$ tob exp``
+| ``$ tob imp <filename>``
 |
 
 
 **PROGRAMMING**
 
 
-``nixbot`` has it's modules in the package, so edit a file in nixbot/modules/<name>.py
+``tob`` has it's modules in the package, so edit a file in tob/modules/<name>.py
 and add the following for ``hello world``
 
 ::
@@ -185,39 +185,39 @@ and add the following for ``hello world``
         event.reply("hello world !!")
 
 
-``nixbot`` uses loading on demand of modules and has a ``tbl`` command to
+``tob`` uses loading on demand of modules and has a ``tbl`` command to
 generate a table for this.
 
 
 |
-| ``$ nixbot tbl > nixbot/modules/tbl.py``
+| ``$ tob tbl > tob/modules/tbl.py``
 |
 
 a md5sum can be added to verify the modules md5sums are matching.
 
 |
-| ``$ nixbot md5``
+| ``$ tob md5``
 |
 
-put this value in nixbot/modules/__init__.py and ``nixbot`` can execute the ``hello``
+put this value in tob/modules/__init__.py and ``tob`` can execute the ``hello``
 command now.
 
 |
-| ``$ nixbot hello``
+| ``$ tob hello``
 | ``hello world !!``
 |
 
 Commands run in their own thread and the program borks on exit, output gets
 flushed on print so exceptions appear in the systemd logs. Modules can contain
-your own written python3 code, see the nixbot/modules directory for examples.
+your own written python3 code, see the tob/modules directory for examples.
 
 
 **FILES**
 
 |
-| ``~/.nixbot``
-| ``~/.local/bin/nixbot``
-| ``~/.local/pipx/venvs/nixbot/*``
+| ``~/.tob``
+| ``~/.local/bin/tob``
+| ``~/.local/pipx/venvs/tob/*``
 |
 
 **AUTHOR**
@@ -229,5 +229,5 @@ your own written python3 code, see the nixbot/modules directory for examples.
 **COPYRIGHT**
 
 |
-| ``NIXBOT`` is Public Domain.
+| ``TOB`` is Public Domain.
 |
